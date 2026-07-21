@@ -37,8 +37,8 @@ class LoginFailedException(Exception):
     pass
 
 class PersonalCapital(object):
-    def __init__(self):
-        self.__session = requests.Session()
+    def __init__(self, session):
+        self.__session = session
         self.__csrf = ""
 
     def login(self, username, password):
@@ -101,7 +101,6 @@ class PersonalCapital(object):
         self.__session.cookies = requests.utils.cookiejar_from_dict(cookies)
 
     # private methods
-
 
     def __get_csrf_from_home_page(self, url):
         r = self.__session.get(url)
