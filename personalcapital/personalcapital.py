@@ -37,8 +37,8 @@ class LoginFailedException(Exception):
     pass
 
 class PersonalCapital(object):
-    def __init__(self, session):
-        self.__session = session
+    def __init__(self, session=None):
+        self.__session = session or requests.Session()
         self.__csrf = ""
 
     def login(self, username, password):
